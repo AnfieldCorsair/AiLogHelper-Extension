@@ -1,0 +1,5 @@
+/* Host element only: the panel itself lives inside a Shadow DOM (src/ui). */
+#arena-exporter-root {
+  width: 100%;
+  margin-top: 0.75rem;
+}
