@@ -67,7 +67,8 @@ const srcCode = stripComments(srcCombined);
 console.log("\n[1/6] manifest.json");
 const manifest = JSON.parse(read("manifest.json"));
 assert(manifest.manifest_version === 3, "manifest_version must be 3");
-assert(manifest.version === "1.2.0", "manifest version stays 1.2.0");
+assert(manifest.name === "AiLogHelper Extension", "manifest name is AiLogHelper Extension");
+assert(manifest.version === "1.0.0", "manifest version is 1.0.0 (AiLogHelper Alpha)");
 assert(
   JSON.stringify([...manifest.permissions].sort()) === JSON.stringify(["downloads", "scripting", "storage"]),
   "permissions are exactly downloads + scripting + storage"

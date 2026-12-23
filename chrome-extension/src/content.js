@@ -390,7 +390,7 @@ function buildDiagnosticsReport() {
   }
 
   const lines = [
-    "Arena Chat Exporter - diagnostics",
+    "AiLogHelper Extension - diagnostics",
     `time: ${new Date().toISOString()}`,
     `url: ${location.href}`,
     `host: ${location.hostname} (${getHostKind(location.href)})`,

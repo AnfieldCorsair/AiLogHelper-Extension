@@ -1,12 +1,21 @@
-# Arena Chat Exporter
+# AiLogHelper Extension
 
-A Manifest V3 extension for Chrome, Chromium, and Brave. It injects an export menu directly into `arena.ai` and `chat.lmsys.org`, parses Direct and Side-by-Side chats, and saves clean chat logs.
+A Manifest V3 extension for Chrome, Chromium, and Brave, and part of the **AiLogHelper** project — a local-first (Privacy-First) ecosystem for exporting, storing, reading, searching and analyzing dialogs with AI platforms. The extension injects an export menu directly into `arena.ai` and `chat.lmsys.org`, parses Direct and Side-by-Side chats, and saves clean chat logs.
+
+## Project
+
+AiLogHelper consists of two modules:
+
+- **AiLogHelper Extension** (this repository) — exports chats to the shared `ailog.schema.v1` format. Supported today: `arena.ai` and `chat.lmsys.org`. Planned adapters: Google AI Studio, Gemini, DeepSeek and ChatGPT — each one plugs into the adapter registry without core changes.
+- **AiLogHelper Analyzer** (desktop app, PyQt6 + CLI — in development) — receives logs from the extension (Native Messaging, the `AiLogHelper/inbox/` folder, manual import) and from files on disk, and provides book-style reading, hybrid search, projects and analytics. It works with any `ailog` files — not only Arena.
 
 ## Features
 
 - Direct and Side-by-Side chat export.
 - Direct chats where Arena offers two answers to pick from: both answers are exported and labelled `option 1 of 2` / `option 2 of 2` instead of being mistaken for a battle.
-- Formats: `TXT`, `Markdown`, `HTML`, `PDF`.
+- Formats: `TXT`, `Markdown`, `HTML`, `PDF`, `CSV/TSV`, `JSONL` and the canonical `.ailog.json` (`ailog.schema.v1`).
+- Two UI modes: **Simple** (default — profile, format, `Download` / `To Inbox`) and **Advanced** (all settings, chat mode override, full action list, diagnostics).
+- `To Inbox` saves a canonical `.ailog.json` into `AiLogHelper/inbox/` for the desktop analyzer, without a save dialog.
 - HTML export keeps a readable battle layout: user prompt on top, left and right answers in columns.
 - PDF export preserves Unicode text visually without `????`; use HTML or TXT when reliable text copying matters.
 - Assistant label modes: `1 / 2`, `Left model / Right model`, `AI`, real model names in the file header, or real model names per message.
@@ -95,6 +104,18 @@ I value transparency. Here is why this extension is safe to use:
 2. **No External Calls**: The extension does not use `fetch` or `XMLHttpRequest` to send data to external servers. It has zero telemetry.
 3. **Bundled Dependencies**: Libraries like `html2pdf.js` and `turndown` are included locally in the `/lib` folder. We do not load scripts from CDNs or third-party clouds.
 4. **Manifest V3**: Complies with the latest Chrome security standards, which restrict the execution of remote code.
-5. **Open Source**: Every line of code is available for manual audit. You can verify the `static-checks.ps1` in the `/tests` folder to see how the code is validated.
+5. **Source Available**: Every line of code is public. The automated rules behind `npm run static-checks` cover the Privacy-First invariants, manifest permissions, layer separation and XSS safety.
+
+## License
+
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), SPDX: `LicenseRef-MITNC-1.0`. Original text: [the-shop/mitnc](https://github.com/the-shop/mitnc).
+
+MIT-style terms for everyone except Anthropic, PBC, its affiliates, people acting on their behalf, and systems operated for their benefit. Copies and derivative works must keep the exclusion (Section 2). You may still use the code with any tools you choose, for your own non-Anthropic purposes.
+
+This is a source-available license, not an OSI-approved open source license. Versions published earlier under MIT remain available under MIT. The `LICENSE` file is authoritative; this is only a summary.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full list of changes. The project was previously known as Arena Chat Exporter (ArenaAiLogs).
 
 **No Cloud. No Tracking. Just your logs.**

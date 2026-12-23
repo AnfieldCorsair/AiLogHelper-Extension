@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Arena Chat Exporter",
-  "description": "On-page exporter for Arena AI chat histories with TXT, Markdown, HTML, and PDF export.",
-  "version": "1.2.0",
+  "name": "AiLogHelper Extension",
+  "description": "Local-first exporter for Arena AI chat histories (arena.ai, chat.lmsys.org) with TXT, Markdown, HTML, PDF, CSV and ailog.json formats.",
+  "version": "1.0.0",
   "permissions": [
     "downloads",
     "scripting",
@@ -16,7 +16,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Arena Chat Exporter"
+    "default_title": "AiLogHelper Extension"
   },
   "content_scripts": [
     {

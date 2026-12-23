@@ -133,7 +133,7 @@ test("extract of a direct chat builds a valid ailog.schema.v1", () => {
   assert.equal(doc.source.platform, "arena");
   assert.equal(doc.source.url, "https://arena.ai/chat/test-chat");
   assert.equal(doc.source.chat_id, "test-chat");
-  assert.equal(doc.source.extractor, "ailog-helper-extension/1.2.0");
+  assert.equal(doc.source.extractor, "ailog-helper-extension/1.0.0");
   assert.ok(!Number.isNaN(Date.parse(doc.source.captured_at)), "captured_at is ISO");
   assert.equal(doc.conversation.mode, "direct");
   assert.equal(doc.conversation.mode_confidence, "high");

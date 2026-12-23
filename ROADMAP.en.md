@@ -1,6 +1,6 @@
 # Roadmap
 
-These are possible directions for Arena Chat Exporter. This is not a release promise, just a practical list of ideas that fit the current parser architecture.
+These are possible directions for AiLogHelper Extension. This is not a release promise, just a practical list of ideas that fit the current parser architecture.
 
 ## Near-Term Improvements
 
@@ -25,8 +25,8 @@ These are possible directions for Arena Chat Exporter. This is not a release pro
 
 - More heuristics for Gradio/Svelte DOM layouts.
 - More detection signals (vote buttons, column headers) once real snapshots are available.
-- ~~Diagnostic mode showing which selectors matched messages and model names.~~ Shipped in 1.2.0 as the `Diagnostics` panel with `Copy report`.
-- ~~Automated tests against saved Direct and Side-by-Side HTML snapshots.~~ Partially shipped in 1.2.0: jsdom tests over synthetic snapshots (`tests/mode-detection.test.js`). Next step: real arena.ai HTML snapshots.
+- ~~Diagnostic mode showing which selectors matched messages and model names.~~ Shipped in ArenaAiLogs 1.2.0 as the `Diagnostics` panel with `Copy report`.
+- ~~Automated tests against saved Direct and Side-by-Side HTML snapshots.~~ Partially shipped in ArenaAiLogs 1.2.0: jsdom tests over synthetic snapshots (`tests/mode-detection.test.js`). Next step: real arena.ai HTML snapshots.
 - Mode detection: collect real HTML snapshots of broken chats and use them as test fixtures.
 
 ## Publishing

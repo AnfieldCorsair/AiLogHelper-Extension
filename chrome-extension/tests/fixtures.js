@@ -29,7 +29,7 @@ function loadExtension(bodyHtml, options = {}) {
           callback({ ok: true, phase: "ready" });
         }
       },
-      getManifest: () => ({ version: "1.2.0" })
+      getManifest: () => ({ version: "1.0.0" })
     },
     storage: {
       local: {
