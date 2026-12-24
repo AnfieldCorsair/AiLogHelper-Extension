@@ -1,8 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "AiLogHelper Extension",
-  "description": "Local-first exporter for Arena AI chat histories (arena.ai, chat.lmsys.org) with TXT, Markdown, HTML, PDF, CSV and ailog.json formats.",
-  "version": "1.0.0",
+  "name": "Arena Chat Exporter",
+  "description": "Local chat export: Arena AI to TXT, Markdown, HTML and PDF; Gemini and Google AI Studio to ailog.json.",
+  "version": "1.2.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "downloads",
     "scripting",
@@ -10,13 +16,19 @@
   ],
   "host_permissions": [
     "*://*.arena.ai/*",
-    "*://chat.lmsys.org/*"
+    "*://chat.lmsys.org/*",
+    "https://aistudio.google.com/*",
+    "https://gemini.google.com/*"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "AiLogHelper Extension"
+    "default_title": "Arena Chat Exporter",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
   "content_scripts": [
     {
@@ -31,6 +43,45 @@
       ],
       "css": [
         "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://aistudio.google.com/*"
+      ],
+      "js": [
+        "src/core/sha256.js",
+        "src/core/ailog.js",
+        "src/core/platform-adapter.js",
+        "src/adapters/adapter-registry.js",
+        "src/core/dom-utils.js",
+        "src/core/markdown.js",
+        "src/core/download.js",
+        "src/core/panel.js",
+        "src/adapters/aistudio/selectors.js",
+        "src/adapters/aistudio/raw-json.js",
+        "src/adapters/aistudio/adapter.js",
+        "src/adapters/aistudio/content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "src/core/sha256.js",
+        "src/core/ailog.js",
+        "src/core/platform-adapter.js",
+        "src/adapters/adapter-registry.js",
+        "src/core/dom-utils.js",
+        "src/core/markdown.js",
+        "src/core/download.js",
+        "src/core/panel.js",
+        "src/adapters/gemini/selectors.js",
+        "src/adapters/gemini/adapter.js",
+        "src/adapters/gemini/content.js"
       ],
       "run_at": "document_idle"
     }

@@ -1,93 +1,139 @@
-"use strict";
+/*
+ * AiLogHelper core: DOM helpers shared by adapters.
+ *
+ * A selector cascade is { primary, fallback, lastResort }. The first level that
+ * matches anything wins, so a redesigned page degrades to a looser selector
+ * instead of silently mixing strict and loose matches.
+ */
+(function (root) {
+  "use strict";
 
-// Text and DOM helpers shared by the adapter layer. The pure text functions
-// (normalizeBreaks, trimPreservingBlankLines, cleanModelName, slugify) are
-// also used by exporters; the DOM functions are only called from adapters and
-// the content entry point.
+  const ns = (root.AiLogHelper = root.AiLogHelper || {});
 
-// --- pure text helpers -----------------------------------------------------
+  const LEVELS = ["primary", "fallback", "lastResort"];
+  const OWN_UI = "[data-ailoghelper]";
 
-export function normalizeBreaks(value) {
-  return String(value || "")
-    .replace(/\r\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
-
-export function trimPreservingBlankLines(value) {
-  return String(value || "")
-    .replace(/\r\n/g, "\n")
-    .replace(/[ \t]+\n/g, "\n")
-    .trim();
-}
-
-export function cleanModelName(name, fallback) {
-  const value = normalizeBreaks(name || "")
-    .replace(/^message from\s+/i, "")
-    .replace(/^response provided by\s+/i, "")
-    .trim();
-
-  return value || fallback || "AI";
-}
-
-export function slugify(value) {
-  return normalizeBreaks(value)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 48);
-}
-
-// --- DOM helpers -----------------------------------------------------------
-
-const HIDDEN_UI_ROOT = "#arena-exporter-root";
-
-const EXCLUDED_ANCESTORS =
-  '[hidden], [aria-hidden="true"], template, [role="listbox"], [role="option"], [role="menu"], [role="menuitem"], [data-radix-popper-content-wrapper]';
-
-export function isRenderedNode(node) {
-  if (!(node instanceof HTMLElement)) {
-    return false;
+  function topLevel(elements) {
+    const set = new Set(elements);
+    return elements.filter((element) => {
+      let parent = element.parentElement;
+      while (parent) {
+        if (set.has(parent)) {
+          return false;
+        }
+        parent = parent.parentElement;
+      }
+      return true;
+    });
   }
 
-  if (node.closest(HIDDEN_UI_ROOT)) {
-    return false;
+  function safeQueryAll(scope, selector) {
+    try {
+      return Array.from(scope.querySelectorAll(selector));
+    } catch {
+      return [];
+    }
   }
 
-  if (node.closest(EXCLUDED_ANCESTORS)) {
-    return false;
+  // Returns { elements, level, selector }. `accept` filters matches before a
+  // level counts as successful.
+  function queryCascade(scope, cascade, accept) {
+    for (const level of LEVELS) {
+      const selector = cascade?.[level];
+      if (!selector || !scope) {
+        continue;
+      }
+      let found = safeQueryAll(scope, selector).filter((element) => !element.closest(OWN_UI));
+      if (accept) {
+        found = found.filter(accept);
+      }
+      if (found.length) {
+        return { elements: topLevel(found), level, selector };
+      }
+    }
+    return { elements: [], level: null, selector: null };
   }
 
-  const style = window.getComputedStyle(node);
-  return style.display !== "none" && style.visibility !== "hidden" && style.opacity !== "0";
-}
-
-export function ownTextOf(node) {
-  return Array.from(node.childNodes || [])
-    .filter((child) => child.nodeType === Node.TEXT_NODE)
-    .map((child) => child.textContent || "")
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-export function isVisibleFormField(node) {
-  if (!(node instanceof HTMLElement)) {
-    return false;
+  function firstMatch(scope, cascade, accept) {
+    return queryCascade(scope, cascade, accept).elements[0] || null;
   }
 
-  if (node.getAttribute("aria-hidden") === "true") {
-    return false;
+  function documentOrder(a, b) {
+    if (a === b) {
+      return 0;
+    }
+    return a.compareDocumentPosition(b) & 4 ? -1 : 1;
   }
 
-  const style = window.getComputedStyle(node);
-  if (style.display === "none" || style.visibility === "hidden") {
-    return false;
+  function removeAll(scope, selector) {
+    safeQueryAll(scope, selector).forEach((element) => element.remove());
   }
 
-  if (node.hasAttribute("disabled")) {
-    return false;
+  function cleanText(value) {
+    return String(value || "").replace(/\s+/g, " ").trim();
   }
 
-  return true;
-}
+  const LINE_BLOCKS = new Set(["p", "div", "li", "pre", "section", "article", "ul", "ol", "blockquote", "tr"]);
+
+  // Text exactly as typed: keeps indentation and line breaks, unlike textContent
+  // (which loses <br>) and unlike Markdown conversion (which collapses spaces).
+  function verbatimText(element) {
+    let out = "";
+    const newline = () => {
+      if (out && !out.endsWith("\n")) {
+        out += "\n";
+      }
+    };
+
+    const walk = (node) => {
+      if (node.nodeType === 3) {
+        // Indentation of the page source next to a block is not user text.
+        const formatting =
+          !node.data.trim() &&
+          node.data.includes("\n") &&
+          [node.previousElementSibling, node.nextElementSibling].some((el) => el && LINE_BLOCKS.has(el.localName));
+        if (!formatting) {
+          out += node.data;
+        }
+        return;
+      }
+      if (node.nodeType !== 1) {
+        return;
+      }
+      if (node.localName === "br") {
+        out += "\n";
+        return;
+      }
+      const block = LINE_BLOCKS.has(node.localName);
+      if (block) {
+        newline();
+      }
+      node.childNodes.forEach(walk);
+      if (block) {
+        newline();
+      }
+    };
+
+    walk(element);
+    return out.replace(/\r\n?/g, "\n").replace(/^\n+|\n+$/g, "");
+  }
+
+  // Polls until check() is true or the timeout passes.
+  function waitFor(win, check, timeoutMs, pollMs = 50) {
+    return new Promise((resolve) => {
+      const started = Date.now();
+      const tick = () => {
+        if (check()) {
+          resolve(true);
+        } else if (Date.now() - started >= timeoutMs) {
+          resolve(false);
+        } else {
+          win.setTimeout(tick, pollMs);
+        }
+      };
+      tick();
+    });
+  }
+
+  ns.dom = { LEVELS, OWN_UI, queryCascade, firstMatch, topLevel, documentOrder, removeAll, cleanText, verbatimText, waitFor };
+})(globalThis);
