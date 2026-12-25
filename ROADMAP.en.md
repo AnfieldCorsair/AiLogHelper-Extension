@@ -9,6 +9,11 @@ These are possible directions for AiLogHelper Extension. This is not a release p
 - Add filename templates.
 - Add export for a selected message range.
 
+## Platforms
+
+- ~~Google AI Studio and Gemini adapters.~~ Shipped in 1.1.0 via the adapter registry (`src/adapters/`).
+- DeepSeek and ChatGPT adapters — planned, same registry, no core changes.
+
 ## Formats
 
 - JSON export with structured `rounds`, `user`, `left`, `right`, and `modelName` fields.

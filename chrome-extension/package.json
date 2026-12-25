@@ -1,0 +1,16 @@
+{
+  "name": "ailoghelper-extension",
+  "version": "1.1.0",
+  "private": true,
+  "description": "AiLogHelper Extension (MV3): local-first chat exporter for arena.ai and chat.lmsys.org.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/",
+    "static-checks": "node tests/static-checks.mjs",
+    "check": "npm run static-checks && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^24.1.3"
+  }
+}

@@ -6,6 +6,33 @@
 
 ---
 
+## [1.1.0] — 2026-12-22 — Модуль Google AI Studio и Gemini
+
+К расширению добавлен новый модуль поддержки платформ: **Google AI Studio** и **Gemini** работают через реестр адаптеров (`src/adapters/adapter-registry.js`), без изменений ядра и без изменения экспорта для `arena.ai`/`chat.lmsys.org`.
+
+### Added
+
+- **Google AI Studio** (`aistudio.google.com`): панель «AiLogHelper · AI Studio». AI Studio виртуализирует чат, поэтому расширение ничего не читает со страницы: панель даёт готовую ссылку на файл чата с Google Диска, пользователь выбирает файл — и расширение локально конвертирует его в `ailog.json` (`captureModes: ["file"]`). Диагностика содержит только селекторы и счётчики, без текста чата.
+- **Gemini** (`gemini.google.com`): панель «AiLogHelper · Gemini» с экспортом открытого чата в `ailog.json` тремя режимами — обычный экспорт, «догрузить историю, раскрыть мысли и экспортировать», «сохранить только то, что сейчас на странице», плюс кнопка остановки и диагностика без текста чата.
+- Ядро нового модуля в `src/core/`: `ailog.js` (билдер документов `ailog.schema.v1`), `panel.js` (плавающая панель в Shadow DOM, только `createElement`/`textContent` — совместимо с Trusted Types на страницах Google), `sha256.js`, `markdown.js`, `download.js` (локальная выгрузка blob-файла с обязательным `revokeObjectURL`), `platform-adapter.js` (`defineAdapter`), `dom-selectors.js` (каскад селекторов `{primary, fallback, lastResort}`).
+- `src/adapters/adapter-registry.js` — реестр платформ: `PLATFORMS` (aistudio, gemini), `register`/`get`/`findByUrl`/`hostMatches` (только точный https-хост, без подделок суффиксом).
+- Иконки 16/32/48/128 и блок `icons` в манифесте.
+- Два новых блока `content_scripts`; `host_permissions` дополнены `https://aistudio.google.com/*` и `https://gemini.google.com/*`.
+- `tests/registry.test.js` (6 тестов): соответствие `PLATFORMS` и `content_scripts`, поведение `hostMatches`, отказ `register` для незаявленных платформ, существование всех файлов из манифеста, порядок загрузки «ядро → адаптер → entry».
+
+### Changed
+
+- Манифест: описание перечисляет все четыре платформы; версия `1.1.0`.
+- Сборка: `dist/` теперь включает `src/` (сырые IIFE-скрипты блоков Google) и `icons/`.
+- `static-checks`: host-правило знает четыре хоста; `URL.createObjectURL` разрешён только в локальном download-хелпере (и обязательно с `revokeObjectURL`) и запрещён в service worker; внешние URL в коде — только по allowlist (паттерны матчей, ссылки, по которым кликает пользователь, и href-ы вложений в выходном документе). `fetch`/`XMLHttpRequest`/`eval` — по-прежнему под полным запретом.
+
+### Notes
+
+- Строки панелей AI Studio и Gemini — на русском языке.
+- `arena.ai`/`chat.lmsys.org` остаются на сборке esbuild (бандл `dist/content.js`); новые платформы грузятся списком сырых скриптов из `dist/src/`.
+
+---
+
 ## [1.0.0] — 2026-12-22 — AiLogHelper Extension (Alpha)
 
 Первый релиз нового проекта **AiLogHelper**. Расширение создано на базе предшественника — [ArenaAiLogs](https://github.com/AnfieldCorsair/ArenaAiLogs) (версия расширения в его `manifest.json` — `1.2.0`) — и полностью сохраняет его функциональность для `arena.ai` и `chat.lmsys.org`, но построено заново на чистой модульной архитектуре.
@@ -72,7 +99,7 @@
 ### Planned (следующие задачи)
 
 - Настольное приложение **AiLogHelper Analyzer** (эволюция StudioLogHelper): приём `ailog.schema.v1` из расширения (Native Messaging, папка `AiLogHelper/inbox/`, ручной импорт), чтение, поиск и аналитика — логи не только со Студии, любые `ailog`-файлы.
-- Адаптеры новых платформ (Google AI Studio, Gemini, DeepSeek, ChatGPT) через `adapter-registry.js` — без изменений ядра.
+- Адаптеры DeepSeek и ChatGPT через `adapter-registry.js` — без изменений ядра (Google AI Studio и Gemini отгружены в 1.1.0).
 - Native Messaging (`slh-bridge`, протокол BEGIN/CHUNK/END/ACK ≤512 КБ) после согласования права `nativeMessaging`.
 - Минификация `dist/content.js`, кэш профиля в «Простом» режиме, предпросмотр экспорта (см. [ROADMAP.ru.md](ROADMAP.ru.md)).
 
@@ -82,4 +109,5 @@
 
 [ArenaAiLogs](https://github.com/AnfieldCorsair/ArenaAiLogs) («Arena Chat Exporter», версия расширения в `manifest.json` — `1.2.0`) — предшественник AiLogHelper: монолитный `content.js`, форматы TXT/Markdown/HTML/PDF, эвристики определения режима и jsdom-регрессии. Из его последнего состояния вырос AiLogHelper 1.0.0: код перенесён в модули `src/`, функциональность сохранена.
 
+[1.1.0]: #110--2026-12-22--модуль-google-ai-studio-и-gemini
 [1.0.0]: #100--2026-12-22--ailoghelper-extension-alpha

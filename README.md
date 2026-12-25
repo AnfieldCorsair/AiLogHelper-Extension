@@ -4,7 +4,7 @@
 
 **AiLogHelper** — локальная (Privacy-First) экосистема для экспорта, хранения, чтения, поиска и аналитики диалогов с ИИ-платформами. В проекте два модуля:
 
-1. **AiLogHelper Extension** (этот репозиторий) — Manifest V3 расширение для Chrome/Chromium/Brave. Экспортирует чаты в единый формат `ailog.schema.v1`. Сегодня работает с `arena.ai` и `chat.lmsys.org`; следующие адаптеры — Google AI Studio, Gemini, DeepSeek, ChatGPT (подключаются через реестр адаптеров без изменений ядра).
+1. **AiLogHelper Extension** (этот репозиторий) — Manifest V3 расширение для Chrome/Chromium/Brave. Экспортирует чаты в единый формат `ailog.schema.v1`. Работает с `arena.ai`, `chat.lmsys.org`, Google AI Studio и Gemini; в плане DeepSeek и ChatGPT — каждый подключается через реестр адаптеров без изменений ядра.
 2. **AiLogHelper Analyzer** (настольное приложение, PyQt6 + CLI — в разработке) — принимает логи от расширения (Native Messaging, папка `AiLogHelper/inbox/`, ручной импорт) и файлы с диска, даёт режим чтения «Книга», гибридный поиск, проекты и аналитику. Работает с любыми `ailog`-файлами — не только со Студии и не только с Арены.
 
 - English README: [README.en.md](README.en.md)
@@ -31,7 +31,7 @@ This extension is built with a "Privacy First" approach.
 <img width="1138" height="690" alt="direct-mode" src="https://github.com/user-attachments/assets/b10bbc86-0466-471e-8b0c-ed78b3646874" />
 
 
-Release version: `1.0.0` (Alpha).
+Release version: `1.1.0` (Alpha).
 
 # License / Лицензия
 

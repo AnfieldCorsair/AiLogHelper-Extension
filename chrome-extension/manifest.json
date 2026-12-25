@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Arena Chat Exporter",
-  "description": "Local chat export: Arena AI to TXT, Markdown, HTML and PDF; Gemini and Google AI Studio to ailog.json.",
-  "version": "1.2.0",
+  "name": "AiLogHelper Extension",
+  "description": "Local-first chat exporter: arena.ai and chat.lmsys.org (TXT, Markdown, HTML, PDF, CSV, ailog.json); Google AI Studio and Gemini (ailog.json).",
+  "version": "1.1.0",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -24,7 +24,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Arena Chat Exporter",
+    "default_title": "AiLogHelper Extension",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png"
@@ -55,7 +55,7 @@
         "src/core/ailog.js",
         "src/core/platform-adapter.js",
         "src/adapters/adapter-registry.js",
-        "src/core/dom-utils.js",
+        "src/core/dom-selectors.js",
         "src/core/markdown.js",
         "src/core/download.js",
         "src/core/panel.js",
@@ -75,7 +75,7 @@
         "src/core/ailog.js",
         "src/core/platform-adapter.js",
         "src/adapters/adapter-registry.js",
-        "src/core/dom-utils.js",
+        "src/core/dom-selectors.js",
         "src/core/markdown.js",
         "src/core/download.js",
         "src/core/panel.js",

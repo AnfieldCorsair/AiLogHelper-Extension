@@ -1,12 +1,12 @@
 # AiLogHelper Extension
 
-A Manifest V3 extension for Chrome, Chromium, and Brave, and part of the **AiLogHelper** project — a local-first (Privacy-First) ecosystem for exporting, storing, reading, searching and analyzing dialogs with AI platforms. The extension injects an export menu directly into `arena.ai` and `chat.lmsys.org`, parses Direct and Side-by-Side chats, and saves clean chat logs.
+A Manifest V3 extension for Chrome, Chromium, and Brave, and part of the **AiLogHelper** project — a local-first (Privacy-First) ecosystem for exporting, storing, reading, searching and analyzing dialogs with AI platforms. The extension injects export panels directly into `arena.ai`, `chat.lmsys.org`, Google AI Studio and Gemini, parses Direct and Side-by-Side chats on Arena, and saves clean chat logs.
 
 ## Project
 
 AiLogHelper consists of two modules:
 
-- **AiLogHelper Extension** (this repository) — exports chats to the shared `ailog.schema.v1` format. Supported today: `arena.ai` and `chat.lmsys.org`. Planned adapters: Google AI Studio, Gemini, DeepSeek and ChatGPT — each one plugs into the adapter registry without core changes.
+- **AiLogHelper Extension** (this repository) — exports chats to the shared `ailog.schema.v1` format. Supported: `arena.ai`, `chat.lmsys.org`, Google AI Studio and Gemini. Planned: DeepSeek and ChatGPT — each one plugs into the adapter registry without core changes.
 - **AiLogHelper Analyzer** (desktop app, PyQt6 + CLI — in development) — receives logs from the extension (Native Messaging, the `AiLogHelper/inbox/` folder, manual import) and from files on disk, and provides book-style reading, hybrid search, projects and analytics. It works with any `ailog` files — not only Arena.
 
 ## Features
@@ -16,6 +16,7 @@ AiLogHelper consists of two modules:
 - Formats: `TXT`, `Markdown`, `HTML`, `PDF`, `CSV/TSV`, `JSONL` and the canonical `.ailog.json` (`ailog.schema.v1`).
 - Two UI modes: **Simple** (default — profile, format, `Download` / `To Inbox`) and **Advanced** (all settings, chat mode override, full action list, diagnostics).
 - `To Inbox` saves a canonical `.ailog.json` into `AiLogHelper/inbox/` for the desktop analyzer, without a save dialog.
+- Google AI Studio and Gemini panels: AI Studio converts a Drive chat file and Gemini exports the open chat (with optional history load and thought expansion) — both to `ailog.json`. Panel strings are Russian.
 - HTML export keeps a readable battle layout: user prompt on top, left and right answers in columns.
 - PDF export preserves Unicode text visually without `????`; use HTML or TXT when reliable text copying matters.
 - Assistant label modes: `1 / 2`, `Left model / Right model`, `AI`, real model names in the file header, or real model names per message.
